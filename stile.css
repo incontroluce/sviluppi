@@ -157,18 +157,34 @@ a:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
 /* pagina fissa: sotto la copertina il titolo e le due righe del numero; il campo di girasoli chiude la pagina */
 .questa-settimana{text-align:center;padding-top:30px}
 .questa-settimana .titolo-numero{margin-top:10px}
-/* nella pagina fissa la copertina si apre con il campo: il girasole spunta, scatta una volta e torna giù,
-   il campo sfuma e al suo posto compare la foto, che resta fino a quando si ricarica la pagina */
+/* nella pagina fissa la copertina si apre con il girasole in 3D: ruota inclinandosi verso chi guarda, si ferma, scatta,
+   e dal centro dell'obiettivo esce la foto in cianotipia, che si allarga fino a riempire il riquadro e resta lì.
+   I tempi (7 s, scatto a 2,7 s) sono gli stessi dell'SVG generato da gazzetta/girasole3d.py. */
 .cr-scena{position:relative;flex:1 1 auto;min-height:330px;overflow:hidden}
-.cr-scena .campo{position:absolute;inset:0;animation:campo-via .7s ease 5.2s forwards}
-@keyframes campo-via{to{opacity:0;visibility:hidden}}
-.cr-scena .copertina{position:absolute;inset:0;min-height:0;opacity:0;animation:compare-foto .3s linear 5.5s forwards}
-@keyframes compare-foto{to{opacity:1}}
-.cr-scena .pianta{animation:spunta-una 6s cubic-bezier(.45,0,.25,1) forwards}
-@keyframes spunta-una{0%,8%{transform:translateY(360px)}28%{transform:translateY(-6px)}33%,62%{transform:translateY(0)}85%,100%{transform:translateY(360px)}}
-.cr-scena .raggi{animation:raggi-una 6s linear forwards}
-@keyframes raggi-una{0%,45.5%{transform:scale(1);stroke-width:5}48%{transform:scale(1.14);stroke-width:9}57%,100%{transform:scale(1);stroke-width:5}}
-.cr-scena .sviluppa.in-vista img,.cr-scena .sviluppa.in-vista::before{animation-delay:5.6s}
+.g3-scena{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1100px;animation:g3-via .9s ease 3.4s forwards}
+@keyframes g3-via{to{opacity:0;transform:scale(.7);visibility:hidden}}
+.g3{position:relative;width:300px;height:300px;transform-style:preserve-3d;animation:g3-inclina 3s cubic-bezier(.4,0,.2,1) both}
+@keyframes g3-inclina{from{transform:rotateX(36deg) rotateY(-48deg) scale(.8)}to{transform:rotateX(20deg) rotateY(-14deg) scale(1)}}
+.g3-corpo{position:absolute;inset:0;transform-style:preserve-3d;animation:g3-giro 2.5s cubic-bezier(.45,0,.2,1) both}
+@keyframes g3-giro{from{transform:rotateZ(-300deg)}to{transform:rotateZ(0)}}
+.g3-corpo>*,.g3-ruota{transform-style:preserve-3d}
+.g3-strato,.g3-ruota,.g3-petalo{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g3-raggi{fill:none;stroke:var(--blu);stroke-width:6;stroke-linecap:round;transform:translateZ(-12px)}
+.g3-petalo{fill:none;stroke:var(--blu);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 32.8%;transform:rotateX(-24deg)}
+.g3-petalo .pt{fill:var(--carta)}
+.g3-disco{fill:var(--blu)}
+.g3-disco .fondo{fill:var(--carta);stroke:var(--blu);stroke-width:1.5}
+.g3-anello{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--carta);border:2px solid var(--blu)}
+.g3-obiettivo{transform:translateZ(34px)}
+.g3-obiettivo .vetro{fill:var(--carta)}
+.g3-obiettivo .foro{fill:#14324f}
+.g3-obiettivo .lamelle,.g3-obiettivo .ghiera{fill:none;stroke:var(--blu);stroke-width:5.5;stroke-linecap:round}
+.g3-ombra{position:absolute;left:50%;top:50%;width:300px;height:220px;margin:-50px 0 0 -150px;border-radius:50%;background:radial-gradient(ellipse,rgba(28,51,80,.18) 0 35%,transparent 70%);filter:blur(14px)}
+/* la foto esce dall'obiettivo: un cerchio che si allarga dal centro, mentre l'immagine passa da sfocata a nitida */
+.cr-scena .copertina{position:absolute;inset:0;min-height:0;z-index:3;opacity:0;clip-path:circle(4% at 50% 50%);animation:g3-esce 1.6s cubic-bezier(.5,0,.2,1) 3s forwards}
+@keyframes g3-esce{from{opacity:1;clip-path:circle(4% at 50% 50%)}to{opacity:1;clip-path:circle(80% at 50% 50%)}}
+.cr-scena .sviluppa::before{display:none}
+.cr-scena .sviluppa.in-vista img{animation:affiora 2.2s cubic-bezier(.3,.1,.2,1) 3s both}
 .scorri{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--blu-3);margin:14px 0 18px;animation:scorri 2.4s ease-in-out infinite}
 @keyframes scorri{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
@@ -208,4 +224,4 @@ a:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
 .girasole .foro{fill:#14324f}
 .girasole .lamelle,.girasole .ghiera{fill:none;stroke:var(--blu);stroke-width:5;stroke-linecap:round}
 
-@media (prefers-reduced-motion:reduce){.girasole,.girasole .raggi,.pianta,.erba-davanti,.prato .fl,.nuvola,.uccelli,.scorri,.sfoglia span{animation:none}.pianta{transform:none}.n1{left:12%}.n2{left:58%}.cr-scena .campo{display:none}.cr-scena .copertina{opacity:1;animation:none}}
+@media (prefers-reduced-motion:reduce){.girasole,.girasole .raggi,.pianta,.erba-davanti,.prato .fl,.nuvola,.uccelli,.scorri,.sfoglia span{animation:none}.pianta{transform:none}.n1{left:12%}.n2{left:58%}.cr-scena .g3-scena{display:none}.cr-scena .copertina{opacity:1;clip-path:none;animation:none}}
