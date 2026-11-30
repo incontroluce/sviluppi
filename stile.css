@@ -94,6 +94,8 @@ a:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
 .rullino .bordo{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--blu-chiaro);padding:8px 2px 0}
 
 .fonti{font-size:15px;color:var(--tenue);padding-left:1.1em}
+/* «Dal mio rullino»: le righe di Giulia sotto la foto, piccole come una fonte */
+#rullino figure ~ p{font-family:var(--mono);font-size:13px;letter-spacing:.04em;line-height:1.6;color:var(--tenue);margin:0 0 .6em}
 .fonti li{margin-bottom:6px}
 
 .segnaposto{background:var(--carta-2);border:1px dashed var(--blu-3);color:var(--tenue);padding:12px 14px;font-size:15px;font-family:var(--mono);letter-spacing:.02em}
