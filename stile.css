@@ -15,6 +15,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+#inizio{scroll-margin-top:32px}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:var(--testo);font-size:18px;line-height:1.7}
 img{max-width:100%;display:block}
@@ -115,7 +117,7 @@ a:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
 .archivio .titolo{font-family:var(--display);font-style:italic;font-size:21px;line-height:1.25}
 .archivio .data{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--tenue);font-style:normal;margin-top:2px}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
 /* il fiore di _incontroluce (img/fiore.svg, colorato con currentColor) */
 .fiore{display:block;margin:0 auto;color:var(--blu);stroke-width:4.5}
